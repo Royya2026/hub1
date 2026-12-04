@@ -12,9 +12,24 @@
 ```text
 hub1/
 ├── README.md
+├── requirements.txt         Excel 导出依赖
 ├── assets/               课程任务书和报告模板
 ├── data/                 路网数据与实验附件
 └── pythonProject/        Python 实现项目
+```
+
+## 运行方式
+
+```text
+cd hub1
+python pythonProject/Dijkstra.py
+python pythonProject/make_trace_xlsx.py
+```
+
+如需重新生成松弛四列表：
+
+```text
+pip install -r requirements.txt
 ```
 
 ## 实验对象与已知条件
@@ -133,6 +148,13 @@ hub1/
 - `road_network_adj.json`
 - `exp1_network.png`
 
-当前已提供根据课程路网图整理的 `data/road_network_adj.json`。该文件包含
-21 个结点、29 条唯一连接，其中 `S→J1` 和 `J3→J2` 为单向边。
+当前已提供以下权重文件：
+
+- `road_network_adj.json`：原始长度权。
+- `road_network_time_adj.json`：按道路等级换算的时间权。
+- `road_network_length_bridge_adj.json`：J8—J9 增加 2.0。
+- `road_network_length_blind12_adj.json`：长度权加盲区①、②。
+- `road_network_time_blind123_adj.json`：时间权加盲区①、②、③。
+
+基础路网包含 21 个结点、29 条唯一连接，其中 `S→J1` 和 `J3→J2` 为单向边。
 任务书标注的是 21 个结点、24 条边，二者仍存在数量差异，提交前需要继续核对。

@@ -25,3 +25,9 @@ desktop.ini
 build/
 dist/
 *.egg-info/
+
+# Excel temporary lock files
+~$*.xlsx
+
+# Local run logs
+_run_out.txt
